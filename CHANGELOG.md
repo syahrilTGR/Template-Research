@@ -2,6 +2,18 @@
 
 Semua perubahan penting pada infrastruktur riset ini akan dicatat di file ini.
 
+## [v1.2.1] — 2026-07-04
+
+### Added
+- **Caveman Mode Integration**: Mengintegrasikan mode Caveman (*token-saving terse mode*) untuk tugas teknis harian.
+- **Explicit Global Decision Tree**: Merombak total `AGENTS.md` menjadi 4-Tier Decision Tree (Human-Writer, ML-Diagnostic, Blueprint, Caveman) yang tervalidasi menggunakan *array keyword* bilingual.
+- **ML-Diagnostic Mode**: Mode khusus baru untuk investigasi *Root Cause Analysis* metrik ML tanpa tebakan koding prematur.
+- **Split-Output Feature**: Aturan baru yang mengizinkan AI menggunakan gaya Caveman (untuk teknis) dan Akademik (untuk teori) secara bersamaan dalam satu respons.
+
+### Changed
+- Penyesuaian `setup_docx_infra.ps1` (pembersihan komentar & pembaruan minor).
+- Pembaruan versi global di `gemini.md` ke v1.2.1.
+
 ## [v1.2.0] — 2026-06-29
 
 ### Added

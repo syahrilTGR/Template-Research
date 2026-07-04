@@ -1,15 +1,15 @@
 {
     ".gitignore": "51d90d58e9586151dd42f145bbf52bfd3af4b54bb0c2f372d774f1a2940b9718",
-    "CHANGELOG.md": "e14a29d2c1108bf28abda23b62512fe91d98fed9c94fcc7bb185dcb2e509498b",
+    "CHANGELOG.md": "34cb9ff9cc2b5ff1334f71146d01c0bb769491d3fb44639c8269d600e26cbe09",
     "CREDITS.md": "92dc29f928746d286ff789dc85789ad43c7257dd14bf5eda7f8c10ed929d456b",
     "GETTING_STARTED.md": "ba953f63593686bb459dc0d5485cfe65b995cee219b6f771c67a20da8c968d98",
     "HOW_TO_USE_ANTIGRAVITY.md": "1e3cbccae56b579f6fce62700e023de1134a07ef92356cf06edc553ed11ed127",
     "OPTIONAL_GRAPHIFY.md": "f92ad524b5dcd4cf001dd9e87f83b42e506ddc981054ebb4ae0df49996250b6e",
     "README.md": "427564cb46d7f8d69f69699b5bec19f55004edb27ade1434bbfe0106064598f5",
-    "gemini.md": "33b521845c17e94f60286511e74b21b1bba9e201b2f2c5fc69a852e92928d1d4",
+    "gemini.md": "c8d49abe617454314b88011e84a85d9f57677457a3280ba0e5f9c76e6d9eda9f",
     "requirements.txt": "23aae2117ed7a33baf9ce8844478cbfd83c2255c54ac2529b1b2d0f0cb3973bf",
     "update_prompt.md": "46233e503dd8dac9eee12424a2fc42195b14688bfde6677d9a62d4f2d71e94e6",
-    ".agents\\infra_manifest.json": "2ad1117201b02ba50ebd7d8c90c7f322d85711bb7df9262a38200a8b911f3ccc",
+    ".agents\\infra_manifest.json": "c045fc683ae05289ff44d09db4a10cb6370b15b57660155a346c26a5ea6ba14e",
     "example\\.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "example\\Verification_Test.docx": "4f318ea35e34c2aeb31f5aa995699bafbe85671ac2bf42c8577d971821b0403f",
     "example\\Verification_Test_edited.docx": "ab952eeb97f8186f62b40ad2da2f782ef63f9002170c003260463a6750a85e3a",
@@ -26,7 +26,7 @@
     "scripts\\extract_pdfs.py": "766a3fbe1b2a55036087fc8c09a12ee2631e5f6bfc5b2d713ecd9d835f52233b",
     "scripts\\official_vault_export.py": "0b3cff906df411f38ca442bc4fd50e793172548076d2c2698efca4ef97c526b0",
     "scripts\\prose_auditor.py": "42a58ff6d4e11e07aa9a0ff7f219c09a44bfd960c4c22cf710c5f2acb2e23056",
-    "scripts\\setup_docx_infra.ps1": "46a944683aba5c3433e41afcdbba8bba18815c78381ef553b930b853eddfb7af",
+    "scripts\\setup_docx_infra.ps1": "b8b60c8122bb28d50bb9fc982f7b999e2502e70b6d6e2b9399786e7a3524f6dd",
     "scripts\\setup_env.ps1": "098d2d520801420a48df1c14a40a35c7203233bc00f6370b4bfc5b0f3cebb11c",
     "scripts\\sync_global_brain.ps1": "3d096c5e48309019b4f7bac1255594c7b7ad20136c694e3a6e68e9d09da659f6",
     "scripts\\sync_word.ps1": "46e7c9a202a34e1e5b3953404d9d0d5297fb0c478375124270effeabb088a459",
@@ -291,5 +291,7 @@
     ".agents\\skills\\xlsx\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-contentTypes.xsd": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a",
     ".agents\\skills\\xlsx\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-coreProperties.xsd": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8",
     ".agents\\skills\\xlsx\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-digSig.xsd": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24",
-    ".agents\\skills\\xlsx\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-relationships.xsd": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26"
+    ".agents\\skills\\xlsx\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-relationships.xsd": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26",
+    ".agents\\\\AGENTS.md": "aac4789f6b23c6e052263c526e3e095717d5db99b7721a26f379bfab110b34e5",
+    ".agents\\\\skills\\\\caveman\\\\SKILL.md": "5827404ce72546124456ea3d8471bd47b0de815504e266c53ae58454833f86a5"
 }
