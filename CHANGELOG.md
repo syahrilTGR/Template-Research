@@ -10,6 +10,7 @@ Semua perubahan penting pada infrastruktur riset ini akan dicatat di file ini.
 
 ### Changed
 - Pembaruan versi global di `gemini.md` ke v1.2.2.
+- **Cross-Platform Manifest & Sync Optimization**: Pembaruan menyeluruh pada `.agents/infra_manifest.json` (termasuk sinkronisasi file v1.2.1 yang terlewat) dan peningkatan fleksibilitas separator path (`/` dan `\`) pada lookup manifest di `scripts/update_infra.py`.
 
 ## [v1.2.1] — 2026-07-04
 

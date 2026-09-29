@@ -192,7 +192,11 @@ def phase_3_backup_and_apply(staging_dir, manifest, new_manifest):
                     continue
                 
                 local_hash = get_file_hash(dest_path)
-                manifest_hash = manifest.get(str(rel_path))
+                manifest_hash = (
+                    manifest.get(str(rel_path))
+                    or manifest.get(str(rel_path).replace("/", "\\"))
+                    or manifest.get(str(rel_path).replace("\\", "/"))
+                )
                 
                 dest_path.parent.mkdir(parents=True, exist_ok=True)
                 
