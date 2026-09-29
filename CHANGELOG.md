@@ -2,6 +2,15 @@
 
 Semua perubahan penting pada infrastruktur riset ini akan dicatat di file ini.
 
+## [v1.2.2] — 2026-09-29
+
+### Added
+- **Universal Sempro & Thesis Revision Guide**: Menambahkan dokumen `supportFiles/revisi_sempro/laporan_komparasi_bab_handoff.md` yang memuat pedoman komprehensif struktur logika Bab 1, 2, dan 3, formula UPOD, prinsip *formula purge*, checklist kesiapan sidang, serta benang merah (*golden thread*) antar-bab.
+- Pendaftaran berkas panduan sempro ke dalam `supportFiles/FILE_INDEX.md`.
+
+### Changed
+- Pembaruan versi global di `gemini.md` ke v1.2.2.
+
 ## [v1.2.1] — 2026-07-04
 
 ### Added

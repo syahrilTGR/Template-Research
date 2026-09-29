@@ -1,7 +1,7 @@
 # gemini.md — Quick Context for AI Assistant
 
-> **Last updated:** 2026-06-29
-> **Version:** v1.2.1
+> **Last updated:** 2026-09-29
+> **Version:** v1.2.2
 > **Repo Reference:** https://github.com/syahrilTGR/Template-Research
 
 ---

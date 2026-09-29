@@ -53,6 +53,7 @@ When starting a new session, use this file to answer:
 | `audit_bab3_methodology.md` | Academic review notes for Chapter 3 | Editing Bab 3 methodology |
 | `audit_proposal_parameters_v2.md` | Full parameter audit matrix (old → new SOTA values) | Parameter consistency checks |
 | `naskah_presentasi_sempro.md` | Naskah panduan (speaker notes) presentasi Sempro | Latihan dan eksekusi sidang Sempro |
+| `revisi_sempro/laporan_komparasi_bab_handoff.md` | Panduan Universal Sukses Seminar Proposal & Revisi Skripsi (Bab 1, Bab 2, Bab 3) | Persiapan sempro, audit mandiri naskah, atau revisi pasca-sidang |
 
 ### 🧠 Deep-Dive Research Notes
 
