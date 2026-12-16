@@ -1,227 +1,135 @@
 ## 🔍 File Properties (Inline Index Block)
 - **File Path:** `supportFiles/notebooklm_mcp_setup.md`
-- **Purpose:** Technical guide for setup, authentication, troubleshooting, and tool usage of the `notebooklm-mcp` integration.
-- **Functions & Roles:** Provides step-by-step instructions for developers, setup prerequisites, direct venv and path activation, troubleshooting common errors, and usage examples of the MCP server tools.
+- **Purpose:** Technical guide for setup, authentication, troubleshooting, and tool usage of the `notebooklm-mcp` integration (`@m4ykeldev/notebooklm-mcp`).
+- **Functions & Roles:** Provides cross-platform Node.js/`npx` setup instructions, Antigravity global `mcp_config.json` registration, authentication (`auth`) and HTTP 400 recovery steps, and tool cheat sheet.
 - **Upstream Dependencies:** None
-- **Downstream Dependencies:** `supportFiles/FILE_INDEX.md`, `.agents/workflows/use-notebooklm.md`
+- **Downstream Dependencies:** `supportFiles/FILE_INDEX.md`, `.agents/workflows/use-notebooklm.md`, `.agents/workflows/sync-notebooklm.md`
 
 ---
 
 # 📘 Panduan Teknis Setup & Penggunaan Google NotebookLM MCP
 
-Panduan ini mendokumentasikan secara lengkap langkah setup, autentikasi, penyelesaian masalah (troubleshooting), serta cara penggunaan server **`notebooklm-mcp`** pada sistem operasi Windows. Dokumentasi ini disusun agar integrasi asisten lokal dengan ekosistem Google NotebookLM berjalan optimal untuk aktivitas riset tingkat lanjut.
+Panduan ini mendokumentasikan secara lengkap langkah setup, autentikasi, penyelesaian masalah (*troubleshooting*), serta cara penggunaan server **`notebooklm-mcp`** menggunakan paket npm **`@m4ykeldev/notebooklm-mcp`** (`npx`). Pendekatan ini berjalan lintas platform (Windows, macOS, Linux), tidak bergantung pada virtual environment Python lokal, dan bebas dari hardcoded path.
 
 ---
 
 ## 1. Pendahuluan & Prerequisites
 
-**`notebooklm-mcp`** adalah jembatan programatis berbasis Model Context Protocol (MCP) yang menghubungkan asisten kecerdasan buatan (seperti Antigravity) ke Google NotebookLM secara langsung. Melalui integrasi ini, asisten dapat mengakses dokumen, membaca ringkasan, membuat catatan, dan menanyakan informasi di dalam notebook Anda tanpa perlu membuka antarmuka web secara manual.
-
-Untuk memastikan kelancaran operasional, pastikan detail arsitektur lingkungan pengembangan Anda memenuhi spesifikasi dasar berikut:
+**`notebooklm-mcp`** adalah jembatan programatis berbasis Model Context Protocol (MCP) yang menghubungkan asisten AI (seperti Antigravity IDE) ke Google NotebookLM secara langsung. Melalui integrasi ini, asisten dapat membuat notebook, menambahkan sumber referensi, membaca ringkasan, dan mengajukan kueri lintas dokumen tanpa perlu membuka browser secara manual untuk setiap pertanyaan.
 
 ### ⚙️ Konfigurasi Lingkungan Sistem
 
 | Parameter Lingkungan | Deskripsi / Lokasi Sistem |
 | :--- | :--- |
-| **Sistem Operasi** | Windows (PowerShell 5.1 atau PowerShell 7+) |
-| **Virtual Environment Utama** | `$HOME\thesis_venv` (Python 3.12.x, opsional untuk kebutuhan lain) |
-| **Versi Paket CLI** | `notebooklm-mcp-cli` versi `0.7.7` atau terbaru (via `uv tool`) |
-| **Executable CLI Utama (`nlm`)** | `%USERPROFILE%\.local\bin\nlm.exe` |
-| **Konfigurasi MCP IDE** | `%USERPROFILE%\.gemini\config\mcp_config.json` |
-
-> [!NOTE]
-> `%USERPROFILE%` adalah variabel lingkungan Windows yang biasanya merujuk pada `C:\Users\<username>`. Pastikan Anda menyesuaikan `<username>` dengan nama pengguna aktif di komputer Anda.
+| **Sistem Operasi** | Windows, macOS, atau Linux |
+| **Runtime Utama** | Node.js 18+ (`node` & `npx` tersedia di `PATH`) |
+| **Paket MCP** | `@m4ykeldev/notebooklm-mcp` (dieksekusi otomatis via `npx`) |
+| **Konfigurasi MCP IDE (Windows)** | `%USERPROFILE%\.gemini\config\mcp_config.json` |
+| **Konfigurasi MCP IDE (macOS/Linux)** | `~/.gemini/config/mcp_config.json` |
 
 ---
 
-## 2. Opsi Instalasi Paket CLI
+## 2. Verifikasi Runtime (`Node.js` & `npx`)
 
-Sebelum masuk ke tahap autentikasi, paket CLI `notebooklm-mcp-cli` versi `0.6.13` harus sudah terinstall di dalam virtual environment (`thesis_venv`). Terdapat dua metode untuk menyelesaikannya:
+Pastikan `node` dan `npx` sudah terpasang dan dapat dipanggil dari terminal:
 
-### 🤖 Opsi A: Instalasi Otomatis via Asisten AI (Agentic Setup)
-Metode ini adalah cara tercepat dan termudah. Anda cukup menyalin perintah/prompt di bawah ini dan mengirimkannya ke obrolan asisten AI (seperti Antigravity) untuk mengotomatiskan seluruh proses instalasi serta konfigurasi `mcp_config.json`.
+```powershell
+node --version
+npx --version
+```
 
-> **Salin Prompt Ini ke Chat Asisten:**
-> ```text
-> Hai Antigravity! Tolong bantu saya menyiapkan integrasi Google NotebookLM MCP secara otomatis. Silakan lakukan:
-> 1. Verifikasi dan instal paket CLI 'notebooklm-mcp-cli' secara global menggunakan perintah `uv tool install notebooklm-mcp-cli`.
-> 2. Bantu tambahkan konfigurasi server 'notebooklm-mcp' secara otomatis pada berkas '%USERPROFILE%\.gemini\config\mcp_config.json' menggunakan command `uvx` dengan args `["--from", "notebooklm-mcp-cli", "notebooklm-mcp"]`.
-> ```
-
----
-
-### 💻 Opsi B: Instalasi Manual (Manual Setup)
-Jika Anda memilih untuk mengelolanya sendiri via terminal PowerShell, ikuti langkah berikut:
-
-1. Buka terminal PowerShell (tidak perlu mengaktifkan virtual environment karena kita menggunakan `uv`).
-2. Jalankan perintah instalasi paket CLI secara global menggunakan `uv`:
-   ```powershell
-   uv tool install notebooklm-mcp-cli
-   ```
-3. Verifikasi instalasi dengan mengecek versi CLI yang terpasang:
-   ```powershell
-   nlm --version
-   ```
-   *(Output yang diharapkan: `0.7.7` atau yang lebih baru)*
+Jika belum terpasang:
+- **Windows:** `winget install OpenJS.NodeJS.LTS`
+- **macOS:** `brew install node`
 
 ---
 
-## 3. Panduan Autentikasi (Langkah demi Langkah)
+## 3. Autentikasi Google NotebookLM
 
-Proses autentikasi awal membutuhkan login interaktif menggunakan akun Google Anda yang memiliki akses ke layanan Google NotebookLM. Layanan ini akan membuka jendela browser eksternal untuk verifikasi akun dan menyimpan token autentikasi secara lokal di komputer Anda.
+Sebelum server MCP dapat mengakses notebook Anda, lakukan login interaktif satu kali untuk menyimpan token sesi secara lokal:
 
-Terdapat dua metode eksekusi untuk menjalankan perintah login:
+```powershell
+npx -y @m4ykeldev/notebooklm-mcp auth
+```
 
-### ⚡ Metode A: Eksekusi via Command Line (Global)
-Karena kita menggunakan `uv tool`, perintah `nlm` sudah tersedia secara global di PowerShell Anda.
+Jendela browser akan terbuka untuk login menggunakan akun Google yang memiliki akses ke Google NotebookLM. Tunggu hingga terminal menyatakan proses autentikasi selesai.
 
-1. Buka terminal PowerShell.
-2. Eksekusi perintah login:
-   ```powershell
-   nlm login
-   ```
-3. Jendela Chrome akan otomatis terbuka. Lakukan login menggunakan akun Google Anda, kemudian tunggu hingga proses di terminal menyatakan autentikasi selesai.
-
-### 🎯 Metode B: Eksekusi Jalur Langsung (Direct Path)
-Jika terminal Anda belum mendeteksi `nlm` di *Path*, Anda bisa memanggil *executable*-nya secara langsung dari direktori instalasi `uv`:
-
-1. Buka terminal PowerShell.
-2. Panggil executable `nlm` secara langsung menggunakan operator call (`&`):
-   ```powershell
-   & "$env:USERPROFILE\.local\bin\nlm.exe" login
-   ```
-3. Selesaikan proses login interaktif pada jendela browser yang terbuka.
+> [!TIP]
+> Jika di tengah penggunaan muncul error sesi seperti `HTTP 400` atau token kedaluwarsa, jalankan ulang perintah `npx -y @m4ykeldev/notebooklm-mcp auth` (atau minta asisten menjalankan tool `auth_refresh` / `auth_save_tokens`).
 
 ---
 
-## 4. Konfigurasi Server MCP di IDE (mcp_config.json)
+## 4. Konfigurasi Server MCP di Antigravity (`mcp_config.json`)
 
-Agar asisten AI di IDE Anda (seperti VS Code, Cursor, atau editor berkemampuan MCP lainnya) dapat menggunakan perkakas Google NotebookLM secara langsung, Anda wajib mendaftarkan server `notebooklm` ke dalam berkas konfigurasi MCP IDE Anda (`mcp_config.json`).
+Antigravity membaca daftar server MCP dari berkas **global** `mcp_config.json` (bukan `.gemini/settings.json` di root proyek).
 
-### 📝 Cara Menambahkan Konfigurasi:
+### 🤖 Opsi A: Setup Otomatis via Prompt Asisten
 
-1. Buka berkas konfigurasi MCP IDE Anda yang berlokasi di:
-   `%USERPROFILE%\.gemini\config\mcp_config.json`
-2. Tambahkan entri baru `"notebooklm-mcp"` di dalam objek `"mcpServers"`. 
-3. Berikut adalah contoh isi konfigurasi JSON yang benar:
+Salin prompt ini ke chat AI bila ingin asisten mendaftarkan server secara otomatis:
+
+```text
+Tolong bantu aktifkan integrasi Google NotebookLM MCP (`@m4ykeldev/notebooklm-mcp`) di konfigurasi global Antigravity saya:
+1. Verifikasi bahwa `node` dan `npx` tersedia di PATH.
+2. Gabungkan konfigurasi server `"notebooklm-mcp"` dengan command `"npx"` dan args `["-y", "@m4ykeldev/notebooklm-mcp", "serve"]` ke `%USERPROFILE%\.gemini\config\mcp_config.json` (atau `~/.gemini/config/mcp_config.json` di macOS/Linux) tanpa menimpa server MCP yang sudah ada.
+```
+
+### 💻 Opsi B: Konfigurasi Manual
+
+1. Buka `%USERPROFILE%\.gemini\config\mcp_config.json` (Windows) atau `~/.gemini/config/mcp_config.json` (macOS/Linux).
+2. Tambahkan entri `"notebooklm-mcp"` ke dalam objek `"mcpServers"`:
 
 ```json
 {
   "mcpServers": {
     "notebooklm-mcp": {
-      "command": "uvx",
+      "command": "npx",
       "args": [
-        "--from",
-        "notebooklm-mcp-cli",
-        "notebooklm-mcp"
+        "-y",
+        "@m4ykeldev/notebooklm-mcp",
+        "serve"
       ]
     }
   }
 }
 ```
-> - Setelah menyimpan berkas `mcp_config.json`, lakukan **Restart** or **Reload Window** pada IDE Anda untuk memuat ulang server MCP.
+
+3. Simpan berkas, lalu **Restart** atau **Reload Window** pada Antigravity IDE agar server MCP dimuat ulang.
+
+> [!NOTE]
+> **Catatan Pengembang Python (`uvx`):** Template ini sebelumnya menggunakan `notebooklm-mcp-cli` (`uvx`). Pendekatan Node.js/`npx` (`@m4ykeldev/notebooklm-mcp`) kini direkomendasikan karena lebih stabil dan bebas konflik dependensi Python venv antar proyek.
 
 ---
 
-## 5. Troubleshooting Penting (Critical Fixes)
+## 5. Troubleshooting Penting
 
-Berikut adalah ringkasan masalah kritis yang umum ditemui beserta solusi praktis untuk menyelesaikannya:
+### 🚨 Masalah 1: `npx` Tidak Ditemukan (`command not found`)
+- **Penyebab:** Node.js belum terpasang atau direktori instalasinya belum masuk ke sistem `PATH` (terutama jika Node baru saja diinstal sebelum IDE dibuka).
+- **Solusi:** Pastikan `node --version` berhasil di terminal baru, lalu restart Antigravity IDE agar `PATH` terbaru terbaca.
 
-### 🚨 Masalah 1: Mismatch Jalur Python (Executable Not Found)
-* **Gejala:** Muncul pesan kesalahan yang menyatakan bahwa interpreter python tidak ditemukan pada jalur lama seperti `[drive-letter]:\path\to\old\python.exe` (misalnya pada jalur miniconda atau instalasi Python lama yang sudah tidak aktif).
-* **Penyebab:** Eksekusi perintah `nlm` secara global mendeteksi konfigurasi interpreter python lama dari variabel lingkungan Windows (PATH) atau instalasi global yang usang.
-* **Solusi Praktis:**
-  Hindari memanggil perintah `nlm` secara global tanpa spesifikasi lingkungan. Anda wajib memastikan salah satu dari dua tindakan berikut dilakukan sebelum memanggil CLI:
-  1. Jalankan skrip aktivasi venv `thesis_venv` terlebih dahulu sebelum memanggil perintah `nlm` (Metode A).
-  2. Panggil CLI menggunakan jalur absolut virtual environment yang aktif secara langsung (Metode B):
-     ```powershell
-     & "$env:USERPROFILE\thesis_venv\Scripts\nlm.exe" [perintah]
-     ```
-
-### 🚨 Masalah 2: Error Instan "Authentication Expired" saat Menjalankan `nlm login`
-* **Gejala:** Jendela autentikasi langsung tertutup atau langsung menampilkan pesan kedaluwarsa sesaat setelah browser terbuka, sehingga gagal memperbarui kredensial.
-* **Penyebab:** Tumpukan cookie atau sesi usang yang tersimpan dalam folder cache lokal profil autentikasi Chrome lokal mengalami konflik atau sudah tidak valid.
-* **Solusi Praktis:**
-  Jalankan perintah dengan parameter pembersih cache untuk membersihkan seluruh data autentikasi Chrome lokal lama dan memaksa pembukaan jendela autentikasi yang benar-benar bersih:
-  * **Melalui shell aktif venv:**
-    ```powershell
-    nlm login --clear --force
-    ```
-  * **Melalui jalur absolut langsung:**
-    ```powershell
-    & "$env:USERPROFILE\thesis_venv\Scripts\nlm.exe" login --clear --force
-    ```
-
----
-
-## 6. Fitur Utama & Cara Penggunaan MCP
-
-Setelah proses autentikasi berhasil, asisten kecerdasan buatan dapat memanggil berbagai perkakas (tools) MCP secara langsung untuk berinteraksi dengan Google NotebookLM Anda. 
-
-Berikut adalah empat fungsionalitas utama yang sering digunakan beserta contoh parameter pemanggilannya:
-
-### 📁 1. `notebook_list`
-Mendapatkan daftar seluruh notebook aktif Anda beserta identifier uniknya (UUID). Identifier ini sangat penting karena digunakan sebagai referensi untuk seluruh perkakas lainnya.
-* **Tujuan:** Menemukan `notebook_id` yang ingin digunakan.
-* **Parameter:** Tidak memerlukan parameter tambahan.
-
-### 📝 2. `notebook_describe`
-Menghasilkan ringkasan deskriptif dari seluruh dokumen yang ada di dalam notebook tertentu.
-* **Tujuan:** Mengetahui topik utama dan cakupan konten tanpa harus membaca satu per satu dokumen.
-* **Parameter Utama:**
-  * `notebook_id` (string UUID notebook)
-
-### 💬 3. `notebook_query`
-Mengajukan kueri atau pertanyaan berbasis seluruh dokumen di dalam notebook. Kueri ini berjalan langsung pada model NotebookLM dan tidak mengotori riwayat obrolan (chat history) web utama Anda.
-* **Tujuan:** Melakukan analisis literatur lintas dokumen secara cerdas.
-* **Parameter Utama:**
-  * `notebook_id` (string UUID notebook)
-  * `query` (pertanyaan atau instruksi analisis riset Anda)
-* **Contoh Argumen:**
-  ```json
-  {
-    "notebook_id": "123e4567-e89b-12d3-a456-426614174000",
-    "query": "Jelaskan metode komparasi algoritma YOLOv8 dan MobileNetV3 berdasarkan dokumen yang diunggah."
-  }
+### 🚨 Masalah 2: Error `HTTP 400` / Sesi Kedaluwarsa
+- **Gejala:** Pemanggilan `notebook_query` atau `notebook_list` gagal dengan error autentikasi / `HTTP 400`.
+- **Solusi:** Jalankan ulang autentikasi interaktif di terminal:
+  ```powershell
+  npx -y @m4ykeldev/notebooklm-mcp auth
   ```
-
-### ➕ 4. `source_add`
-Menambahkan sumber referensi baru ke dalam notebook aktif. Sumber dapat berupa URL situs, teks mentah, Google Drive, atau file dokumen lokal.
-* **Tujuan:** Melakukan perluasan basis pengetahuan notebook secara dinamis.
-* **Parameter Utama:**
-  * `notebook_id` (string UUID notebook)
-  * `source_type` (pilihan: `url`, `text`, `drive`, atau `file`)
-  * `file_path` / `url` / `text` (menyesuaikan dengan tipe sumber yang dipilih)
-* **Contoh Argumen:**
-  ```json
-  {
-    "notebook_id": "123e4567-e89b-12d3-a456-426614174000",
-    "source_type": "url",
-    "url": "https://arxiv.org/abs/2301.00001"
-  }
-  ```
+  Setelah selesai, minta asisten memanggil `auth_refresh` atau muat ulang MCP server.
 
 ---
 
-## 💡 Panduan Cepat: Contoh Interaksi Langsung dengan Asisten AI
+## 6. Perkakas Utama & Cara Penggunaan
 
-Untuk membantu Anda langsung mulai menggunakan fitur ini tanpa memikirkan parameter JSON teknis, Anda dapat memberikan perintah dalam bahasa manusia biasa kepada asisten AI Anda. Asisten akan otomatis memetakan perintah Anda ke perkakas MCP yang sesuai.
+Setelah autentikasi berhasil, asisten dapat memanggil tool MCP `@m4ykeldev/notebooklm-mcp` secara langsung:
 
-Berikut adalah lembar sontekan (*cheat sheet*) perintah obrolan yang dapat Anda gunakan:
-
-| Aktivitas Riset | Contoh Kalimat Obrolan yang Dapat Anda Gunakan | Perkakas MCP yang Bekerja |
+| Aktivitas Riset | Perkakas MCP | Contoh Perintah Bahasa Alami ke Asisten |
 | :--- | :--- | :--- |
-| **Menampilkan Daftar Notebook** | *"Tolong tampilkan daftar notebook riset yang ada di Google NotebookLM saya."* | `notebook_list` |
-| **Melihat Dokumen & Ringkasan** | *"Tolong buat ringkasan dokumen untuk notebook ID <UUID_Notebook>."* | `notebook_describe` |
-| **Analisis & Kueri Cerdas** | *"Tanyakan ke notebook ID <UUID_Notebook> mengenai apa kesimpulan paper riset YOLOv8 di dalamnya."* | `notebook_query` |
-| **Menambah Jurnal Baru (URL)** | *"Tolong masukkan referensi URL https://arxiv.org/pdf/2301.00001 ke dalam notebook ID <UUID_Notebook>."* | `source_add` (url) |
-| **Menambah Teks Catatan** | *"Tolong tambahkan teks kesimpulan rapat riset ini ke dalam notebook ID <UUID_Notebook>."* | `source_add` (text) |
+| **Daftar Notebook** | `notebook_list` | *"Tampilkan daftar notebook riset saya di Google NotebookLM."* |
+| **Buat Notebook Baru** | `notebook_create` | *"Buat notebook baru berjudul sesuai judul tesis saya."* |
+| **Ringkasan Notebook** | `notebook_summarize` | *"Buat ringkasan isi dokumen untuk notebook `[Nama/UUID]`."* |
+| **Kueri Literatur** | `notebook_query` | *"Tanyakan ke notebook `[Nama/UUID]` perbandingan metode baseline dan metode usulan dari paper yang ada."* |
+| **Tambah Sumber URL** | `source_add_url` | *"Tambahkan URL paper `https://arxiv.org/abs/2301.00001` ke notebook `[Nama/UUID]`."* |
+| **Tambah Teks / Catatan** | `source_add_text` | *"Tambahkan catatan hasil eksperimen ini sebagai sumber teks ke notebook `[Nama/UUID]`."* |
+| **Tambah Google Drive** | `source_add_drive` | *"Tambahkan dokumen Google Drive ID `<file_id>` ke notebook `[Nama/UUID]`."* |
+| **Refresh Token Sesi** | `auth_refresh` | *"Refresh sesi autentikasi NotebookLM MCP saya."* |
 
 > [!TIP]
-> - **Anda tidak perlu menghafal UUID notebook!** Jalankan perintah *tampilkan daftar notebook* terlebih dahulu, lalu selanjutnya Anda bisa merujuk notebook tersebut dengan namanya (misalnya: *"Tanyakan ke notebook Skripsi YOLOv8 saya mengenai..."*) dan asisten AI akan otomatis memetakan serta mencari UUID-nya untuk Anda!
-> - Seluruh kueri model berjalan langsung di cloud Google NotebookLM, sehingga sangat hemat memori lokal komputer Anda dan memanfaatkan kapabilitas pencarian literatur tingkat tinggi dari Google secara real-time.
-
----
-
-> [!TIP]
-> Jalankan perintah `nlm --help` atau hubungi asisten Anda jika membutuhkan bantuan mengenai parameter tingkat lanjut dari perkakas `notebooklm-mcp` lainnya.
+> Anda tidak perlu menghafal UUID notebook. Cukup minta asisten menampilkan `notebook_list` atau sebutkan judul notebooknya, dan asisten akan memetakan UUID yang tepat secara otomatis.

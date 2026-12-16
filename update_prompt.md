@@ -39,6 +39,7 @@ Tolong lakukan pembaruan infrastruktur repositori ini secara manual dari GitHub 
    - `HOW_TO_USE_ANTIGRAVITY.md`
    - `OPTIONAL_GRAPHIFY.md`
    - `CREDITS.md`
+   - `CLAUDE.md`
    - `update_prompt.md`
 
    **[SMART MERGE] — JANGAN timpa langsung, gabungkan dengan aman:**
@@ -46,6 +47,9 @@ Tolong lakukan pembaruan infrastruktur repositori ini secara manual dari GitHub 
      Pertahankan seluruh blok `## 🎯 Project Identity` dan `## 💻 Environment & Technical Context` dari file LOKAL pengguna.
      Ambil semua bagian LAIN (protokol, instruksi AI, versi, dll.) dari file BARU (bridge).
      Caranya: Baca kedua file, ekstrak blok identitas dari lokal, sisipkan ke posisi yang sama di file baru, lalu tulis hasilnya.
+   - `AGENTS.md`:
+     Jika `AGENTS.md` lokal sudah dikustomisasi pengguna, pertahankan identitas, arsitektur, environment, dan roadmap lokal sambil mengambil aturan operasional terbaru dari bridge.
+     Jika `AGENTS.md` baru dibuat atau masih mengandung placeholder (`[Your Title Here]`, `[Describe your core research gap...]`), migrasikan konteks proyek secara non-destruktif dari `gemini.md` lokal, `supportFiles/handoff/00_metadata.md`, dan `.agents/skills/custom_project_skill/SKILL.md` lalu tampilkan ringkasannya untuk konfirmasi.
 
    **[PERTAHANKAN] — JANGAN sentuh sama sekali, milik user:**
    - `supportFiles/handoff/` (seluruh draf tesis aktif)

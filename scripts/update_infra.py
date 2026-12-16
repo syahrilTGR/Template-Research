@@ -37,10 +37,12 @@ def get_tier(rel_path):
 
     tier2_patterns = [
         "gemini.md",
+        "AGENTS.md",
         "README.md",
         "CHANGELOG.md",
         "supportFiles/ACTION_PLAN.md",
         "supportFiles/notebooklm_mcp_setup.md",
+        "supportFiles/word_mcp_live_setup.md",
         "supportFiles/word_sync_config.json"
     ]
     if rel_path_str in tier2_patterns or rel_path_str.startswith(".agents/workflows/"):
@@ -143,6 +145,53 @@ def smart_merge_gemini(local_path, remote_path):
         print("[-] Smart Merge fallback: Gagal menemukan blok identitas, mencoba mempertahankan file lokal.")
         return False
 
+def _extract_gemini_field(content, label):
+    pattern = rf"^\s*(?:-\s*)?\*\*{re.escape(label)}:\*\*\s*(.+)$"
+    match = re.search(pattern, content, re.MULTILINE)
+    if not match:
+        return None
+    val = match.group(1).strip()
+    if not val or val.startswith("[") or val.startswith("*[") or "ISI_DISINI" in val or "ID_HERE" in val:
+        return None
+    return val
+
+def migrate_gemini_to_agents(gemini_path, agents_path):
+    gemini_file = Path(gemini_path)
+    agents_file = Path(agents_path)
+    if not gemini_file.exists() or not agents_file.exists():
+        return False
+
+    agents_content = agents_file.read_text(encoding="utf-8")
+    if "[Your Title Here]" not in agents_content and "[Your Name]" not in agents_content:
+        return False
+
+    gemini_content = gemini_file.read_text(encoding="utf-8")
+    replacements = [
+        ("*[Your Title Here]*", _extract_gemini_field(gemini_content, "Thesis Title"), True),
+        ("[Your Name]", _extract_gemini_field(gemini_content, "Student"), False),
+        ("[Your University/Program]", _extract_gemini_field(gemini_content, "University/Program"), False),
+        ("[e.g., Windows 11 (PowerShell) / macOS (zsh) / Linux (bash)]", _extract_gemini_field(gemini_content, "OS Focus"), False),
+        ("[e.g., GPU Server / Embedded Edge Device / Lab Instrument / Simulator]", _extract_gemini_field(gemini_content, "Hardware Utama"), False),
+        ("[e.g., PyTorch / MATLAB / ANSYS / SPSS / R]", _extract_gemini_field(gemini_content, "Key Frameworks"), False),
+    ]
+
+    updated = agents_content
+    migrated_count = 0
+    for placeholder, val, italicize in replacements:
+        if val and placeholder in updated:
+            clean_val = val.strip("*").strip() if italicize else val
+            target_val = f"*{clean_val}*" if italicize else clean_val
+            updated = updated.replace(placeholder, target_val, 1)
+            migrated_count += 1
+
+    if migrated_count == 0:
+        return False
+
+    agents_file.write_text(updated, encoding="utf-8")
+    print(f"[+] Auto-Migrasi: {migrated_count} field identitas/lingkungan disalin non-destruktif dari gemini.md ke AGENTS.md.")
+    print("    [*] Jalankan Post-Update Handshake dengan agen AI untuk memigrasikan ringkasan arsitektur/konteks bebas.")
+    return True
+
 def show_diff_and_prompt(local_path, remote_path):
     with open(local_path, 'r', encoding='utf-8') as f1, open(remote_path, 'r', encoding='utf-8') as f2:
         diff = list(difflib.unified_diff(f1.readlines(), f2.readlines(), fromfile='Lokal', tofile='Remote Baru'))
@@ -237,7 +286,10 @@ def phase_3_backup_and_apply(staging_dir, manifest, new_manifest):
             shutil.copytree(backup_dir / "scripts", "scripts", dirs_exist_ok=True)
         print("[+] Rollback berhasil. Sistem Anda aman.")
         return False
-        
+
+    if migrate_gemini_to_agents(Path("gemini.md"), Path("AGENTS.md")):
+        new_manifest["AGENTS.md"] = get_file_hash(Path("AGENTS.md"))
+
     return True
 
 def phase_4_post_update(staging_dir, new_manifest):

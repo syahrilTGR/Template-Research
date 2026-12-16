@@ -2,6 +2,18 @@
 
 Semua perubahan penting pada infrastruktur riset ini akan dicatat di file ini.
 
+## [v1.2.3] — 2026-12-16
+
+### Added
+- **Universal Cross-Agent Entry Points (`AGENTS.md` & `CLAUDE.md`)**: Menambahkan berkas instruksi root universal untuk Antigravity, Claude Code, Codex, dan Cursor, lengkap dengan aturan *Experiment Comprehension Gate*, *Locked Files Guardrail*, *No Unauthorized Graphify Sync*, *No Raw LaTeX Macros in Plain Chat*, serta tabel *On-Demand Context Pointers*.
+- **Critical Peer Partnership Rules (`.agents/AGENTS.md`)**: Menambahkan blok `<RULE[user_persona_and_peer_partnership]>` universal (prinsip *Why over What*, *Adversarial Intellectual Honesty*, gaya komunikasi *Peer*, dan *Analisis Dulu, Baru Jawab*) tanpa hardcode identitas/hardware pengguna.
+- **Portable `word-mcp-live` Setup**: Menambahkan panduan portabel `supportFiles/word_mcp_live_setup.md` (`uvx`, `uv tool install`, dan fallback `$HOME\thesis_venv`) serta skrip Windows PowerShell 5.1 `scripts/setup_word_mcp.ps1` untuk registrasi aman ke `%USERPROFILE%\.gemini\config\mcp_config.json`.
+
+### Changed
+- **NotebookLM MCP Guide Modernization (`supportFiles/notebooklm_mcp_setup.md`)**: Memperbarui panduan dari `notebooklm-mcp-cli` Python ke `@m4ykeldev/notebooklm-mcp` berbasis Node.js/`npx` (`npx -y @m4ykeldev/notebooklm-mcp serve` & `auth`) yang lintas platform dan bebas konflik venv.
+- **Update Engine Tiering & Non-Destructive Migration (`scripts/update_infra.py`, `.agents/workflows/update-infra.md`, `update_prompt.md`, `gemini.md`)**: Mendaftarkan `AGENTS.md` dan `supportFiles/word_mcp_live_setup.md` ke `tier2_patterns`, menambahkan migrasi 2 lapis non-destruktif `gemini.md` -> `AGENTS.md` (`migrate_gemini_to_agents()` + *Post-Update Handshake*), serta menyinkronkan *Onboarding Protocol* untuk menulis ke `gemini.md` dan `AGENTS.md` sekaligus.
+- **Registry & Manifest Sync**: Memperbarui `supportFiles/FILE_INDEX.md`, menaikkan versi `gemini.md` ke `v1.2.3`, serta menyegarkan baseline SHA-256 pada `.agents/infra_manifest.json`.
+
 ## [v1.2.2] — 2026-09-29
 
 ### Added

@@ -1,7 +1,7 @@
 # gemini.md — Quick Context for AI Assistant
 
-> **Last updated:** 2026-09-29
-> **Version:** v1.2.2
+> **Last updated:** 2026-12-16
+> **Version:** v1.2.3
 > **Repo Reference:** https://github.com/syahrilTGR/Template-Research
 
 ---
@@ -48,6 +48,7 @@ Jika terdeteksi placeholder identitas default, jalankan prosedur interview inter
 3. **Konfirmasi Data**: Setelah semua pertanyaan dijawab dan Notebook utama dibuat, tampilkan ringkasan data tersebut dalam bentuk tabel markdown dan minta konfirmasi user.
 4. **Pembaruan Atomik**: Setelah disetujui, lakukan penulisan programmatik langsung ke:
    - `gemini.md` (bagian `Project Identity` dan `Environment & Technical Context`)
+   - `AGENTS.md` (bagian `Research Identity & Core Focus`, `Working Environment & Hardware`, dan `Current Status & Active Plan`)
    - `.agents/skills/custom_project_skill/SKILL.md` (bagian `Core Research Logic`)
    - Perbarui tanggal `Last updated:` di atas `gemini.md` dengan tanggal hari ini.
 5. **Konfirmasi Sukses**: Laporkan bahwa integrasi sukses dan sesi normal dapat langsung dimulai.

@@ -19,6 +19,8 @@ When starting a new session, use this file to answer:
 | File | Purpose | Read When |
 |---|---|---|
 | `gemini.md` | **AI Constitution** — mandatory rules, protocols, and project overview for every agent session | Always first |
+| `AGENTS.md` | **Universal Agent Context** — cross-tool rules, architecture, comprehension gate & guardrails | Always first |
+| `CLAUDE.md` | **Claude Code Entry Point** — routes Claude Code to `AGENTS.md`, `.agents/AGENTS.md`, and `gemini.md` | When using Claude Code |
 | `intelligence/_INDEX.md` | Obsidian Map of Content (MOC) — semantic links between thesis drafts and code | Deep architecture research |
 | `CREDITS.md` | Atribusi Lisensi & Kredit Open-Source — Penghargaan terhadap perkakas pihak ketiga | Audit lisensi atau pemeriksaan kepatuhan kode |
 
@@ -88,6 +90,7 @@ When starting a new session, use this file to answer:
 | `ANTI_HALLUCINATION.md` | Rules to prevent AI hallucinations in thesis | Quality control review |
 | `PROMPT_TEMPLATE.md` | Prompt templates for recurring agent tasks | Writing custom prompts |
 | `notebooklm_mcp_setup.md` | Guide for setting up, authenticating, and troubleshooting notebooklm-mcp | Setting up or using NotebookLM integration |
+| `word_mcp_live_setup.md` | Portable setup guide for `word-mcp-live` (`uvx`, global CLI, or `setup_word_mcp.ps1`) | Setting up or troubleshooting live Word MCP editing |
 | `.agents/workflows/sync-audit-proposal.md` | Instruction-only manual sync & visual-cognitive proposal audit workflow | Performing manual sync and thesis checks |
 
 ---
@@ -127,6 +130,7 @@ When starting a new session, use this file to answer:
 | File | Purpose | Read When |
 |---|---|---|
 | `scripts/sync_word.ps1` | Sync Word .docx from OneDrive to local path | Before working with .docx files |
+| `scripts/setup_word_mcp.ps1` | Portable PowerShell 5.1 setup script for `word-mcp-live` MCP server | Configuring `word-mcp-live` in `%USERPROFILE%\.gemini\config\mcp_config.json` |
 | `scripts/sync_project.py` | Semantic auto-linker (draft ↔ code) | Architecture research |
 | `.agents/skills/graphify/scripts/sync_brain_comprehensive.py` | Comprehensive GraphRAG + AST sync orchestrator | After any significant file creation |
 
